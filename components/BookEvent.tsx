@@ -1,0 +1,48 @@
+'use client'
+
+import { createBooking } from '@/lib/actions/booking.action';
+import React, { useState } from 'react'
+
+const BookEvent = ({eventId}: {eventId:string}) => {
+    const [email, setEmail] = useState('');
+    const [submitted, setSubmitted] = useState(false);
+
+    const handleSubmit = async(e: React.SubmitEvent) => {
+        e.preventDefault();
+        console.log('1111')
+        const {success} = await createBooking({eventId, email})
+        console.log('2222')
+        if(success) setSubmitted(true);
+        else console.error('Booking Creation failed')
+        console.log('3333')
+
+    }
+
+    return (
+        <div id="book-event">
+            {
+                submitted ?
+                    (
+                        <p className='"text-sm'>Thank you for signing up</p>
+                    ) :
+                    (
+                        <form onSubmit={((e)=>handleSubmit(e))}>
+                            <div>
+                                <label htmlFor='email'>Email Address</label>
+                                <input
+                                    type="email"
+                                    value={email}
+                                    onChange={e => setEmail(e.target.value)}
+                                    id="email"
+                                    placeholder="Enter your email address"
+                                />
+                            </div>
+                            <button type='submit' className='button-submit'>Submit</button>
+                        </form>
+                    )
+            }
+        </div>
+    )
+}
+
+export default BookEvent
